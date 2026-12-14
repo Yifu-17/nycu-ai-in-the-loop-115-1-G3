@@ -127,3 +127,24 @@ Why: both user testers said the commands were hard, one asked for a UI. The page
 This changes our 11/26 plan, which was to only shorten the commands first. Because the page reuses the CLI's functions it is small, about 150 lines, so we can do both before 12/21.
 Alternative rejected: a hosted web app or GitHub App. It would need hosting and the API key on a server, which is too much before 12/21.
 Led by: 陳繹夫
+
+## 2026-12-14 — Phase 3 outcome
+All Phase 3 PRs are merged and main is green, 40 passed.
+- 吳傢澂: "before" values are read at git merge-base, and compare lists the files it compared (#29, #25 finding 1, closes #21). compare no longer shows "unknown" drafts as a reason (#35).
+- 吳承霖: the prompt is in prompts/drafter_system.md, CLAUDE.md is a short guide for coders, and the offline match uses whole words (#30, #25 findings 3 and 6). Prompt tests on the final prompt file: 15/15 with Haiku (tests/results/2026-12-13-final.md).
+- 楊敦傑: the confirm screen shows where a draft came from and why it is unknown, accepts only on `a`, saves the source and shows it in history and the PR table, and skips instead of crashing when there is no input. The Windows bash fix is in test_end_to_end.py (#31, #25 findings 2 and 4, closes #15). history lists the logged names when a name has no match (#34).
+- 陳繹夫: `whychanged` command after `pip install -e .`, `whychanged ui` local web page, README for a new engineer that includes committing `.whychanged/` (#32, #25 finding 5).
+Changed from the plan: we did fix the "unknown" drafts in compare after all (#35), since it was a small change in compare.py. `log --review` is still not done.
+Led by: 陳繹夫
+
+## 2026-12-14 — Steward record for Phase 3
+Same rule as CP2: the steward is the next person after the author.
+- #28 Phase 3 plan by 陳繹夫, steward 吳傢澂
+- #29 merge-base by 吳傢澂, steward 吳承霖
+- #30 prompt file by 吳承霖, steward 楊敦傑
+- #31 draft source by 楊敦傑, steward 陳繹夫
+- #32 web page by 陳繹夫, steward 吳傢澂
+- #34 history names by 楊敦傑, steward 陳繹夫
+- #35 compare unknown drafts by 吳傢澂, steward 吳承霖
+With CP2, everyone has been steward at least three times.
+Led by: 陳繹夫
