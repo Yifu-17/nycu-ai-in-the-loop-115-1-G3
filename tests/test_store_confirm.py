@@ -43,3 +43,34 @@ def test_store_round_trip(tmp_path):
 
 def test_load_missing_log_is_empty(tmp_path):
     assert store.load(str(tmp_path)) == []
+
+
+def test_enter_or_typo_does_not_accept():
+    e = confirm.ask(CHANGE, CTX, Draft("lower lr", "lower lr", "ai"), answers("", "x", "a", "Bob"))
+    assert e.why == "lower lr" and e.status == "confirmed"
+
+
+def test_screen_says_where_the_draft_came_from(capsys):
+    confirm.ask(CHANGE, CTX, Draft("lower lr", "lower lr", "offline"), answers("s"))
+    assert "Offline match (no AI): lower lr" in capsys.readouterr().out
+
+
+def test_unknown_draft_says_why(capsys):
+    confirm.ask(CHANGE, CTX, Draft("unknown", "", "ai"), answers("s"))
+    assert "No commit message or note gives a reason for lr" in capsys.readouterr().out
+
+
+def test_source_is_saved():
+    accepted = confirm.ask(CHANGE, CTX, Draft("lower lr", "lower lr", "ai"), answers("a", "Bob"))
+    edited = confirm.ask(CHANGE, CTX, Draft("lower lr", "lower lr", "ai"), answers("e", "loss spiked", "Bob"))
+    unknown = confirm.auto(CHANGE, CTX, Draft("unknown", "", "offline"))
+    assert (accepted.source, edited.source, unknown.source) == ("ai", "typed", "none")
+
+
+def test_old_log_without_source_still_loads(tmp_path):
+    import json
+    e = confirm.auto(CHANGE, CTX, Draft("lower lr", "lower lr", "ai"), "Bob").to_dict()
+    del e["source"]
+    (tmp_path / ".whychanged").mkdir()
+    (tmp_path / ".whychanged" / "log.jsonl").write_text(json.dumps(e) + "\n")
+    assert store.load(str(tmp_path))[0].source == ""

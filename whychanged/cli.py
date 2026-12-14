@@ -35,11 +35,14 @@ def cell(text) -> str:
     return str(text).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
 
+SOURCE_NAMES = {"ai": "AI draft", "offline": "offline match", "typed": "typed by author", "none": "no reason yet"}
+
+
 def as_markdown(entries) -> str:
-    lines = ["| Setting | Change | Why | Decided by | Status |", "|---|---|---|---|---|"]
+    lines = ["| Setting | Change | Why | Reason from | Decided by | Status |", "|---|---|---|---|---|---|"]
     for e in entries:
         lines.append(f"| `{cell(e.key)}` | {cell(e.old)} → {cell(e.new)} | {cell(e.why)} "
-                     f"| {cell(e.decided_by)} | {cell(e.status)} |")
+                     f"| {cell(SOURCE_NAMES.get(e.source, '-'))} | {cell(e.decided_by)} | {cell(e.status)} |")
     return "\n".join(lines)
 
 
@@ -76,7 +79,7 @@ def cmd_history(args) -> None:
         return
     for e in hits:
         print(f"{e.created_at[:10]}  {e.key}: {e.old} -> {e.new}  [{e.status}]")
-        print(f"    why:        {e.why}")
+        print(f"    why:        {e.why}  ({SOURCE_NAMES.get(e.source, 'source not recorded')})")
         print(f"    changed by: {e.changed_by}   decided by: {e.decided_by}")
         print(f"    where:      {e.branch} @ {e.commit} ({e.file})")
 
