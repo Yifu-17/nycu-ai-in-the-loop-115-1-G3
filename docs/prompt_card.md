@@ -8,7 +8,7 @@ The AI only does this one job. Plain code decides which settings changed and who
 
 ## Where the prompt is
 
-- System prompt: [CLAUDE.md](../CLAUDE.md) in the repo root
+- System prompt: [prompts/drafter_system.md](../prompts/drafter_system.md). It was CLAUDE.md until Phase 3, see DECISIONS.md
 - Code that calls it: [whychanged/drafter.py](../whychanged/drafter.py)
 - Model: `claude-haiku-5-5`, effort low. Can be changed with `WHYCHANGED_MODEL`. We moved from Opus to Haiku to save our budget, see DECISIONS.md
 - Output: JSON with `reason` and `evidence`, forced by a JSON schema
@@ -60,7 +60,7 @@ We ran the prompt tests on Opus once and on Haiku three times. The first rows ar
 | A person is named in the text | The AI might write who decided | Prompt rule; "decided by" is always typed by a person; test E06 |
 | The AI rephrases the quote | The evidence check fails and a correct reason becomes `unknown` | The author can still type the reason. This makes the tool too strict, not wrong |
 | The reason doesn't name the setting, like "add regularization" for dropout | The offline draft misses it and says `unknown` | Only the real model can fix this |
-| Setting name written differently, like "batch size" for `batch_size` | The offline draft misses it | Known issue from the Week 12 review |
+| Setting name written differently, like "batch size" for `batch_size` | The offline draft used to miss it, and `lr` matched inside "already" | Fixed in Phase 3: whole-word match, `_` or a space. Tests in test_drafter.py |
 | Offline draft picks a line that only mentions the setting | The draft is a commit line, not a real reason | The author checks it before accepting |
 | The confirm screen always says "AI draft", even offline | The user can't tell who wrote it | Issue #15 |
 

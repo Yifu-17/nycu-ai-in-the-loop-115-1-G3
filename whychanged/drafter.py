@@ -1,7 +1,8 @@
 """Draft a one-line reason for one setting change.
 
-The system prompt lives in CLAUDE.md at the repo root so it can be read
-and reviewed like any other file.
+The system prompt lives in prompts/drafter_system.md so it can be read
+and reviewed like any other file. (It used to be CLAUDE.md, but Claude Code
+reads that file as instructions for whoever codes in this repo.)
 
 Two safety rules are enforced here in code, not only in the prompt:
 1. If the AI's evidence quote is not found in the text we sent, the draft
@@ -11,11 +12,12 @@ Two safety rules are enforced here in code, not only in the prompt:
 """
 import json
 import os
+import re
 from pathlib import Path
 
 from .models import ChangeContext, Draft, SettingChange
 
-PROMPT_FILE = Path(__file__).resolve().parent.parent / "CLAUDE.md"
+PROMPT_FILE = Path(__file__).resolve().parent.parent / "prompts" / "drafter_system.md"
 MODEL = os.environ.get("WHYCHANGED_MODEL", "claude-haiku-5-5")
 
 SCHEMA = {
@@ -49,14 +51,23 @@ def evidence_is_real(evidence: str, change: SettingChange, ctx: ChangeContext) -
     return _normalize(evidence) in source
 
 
+def name_pattern(key: str) -> re.Pattern:
+    """The setting's last part as a whole word. batch_size also matches "batch size".
+
+    A plain substring test matched "lr" inside "already" or "lr_scheduler".
+    """
+    words = [re.escape(w) for w in key.split(".")[-1].split("_")]
+    return re.compile(r"(?<![A-Za-z0-9_])" + r"[_ ]".join(words) + r"(?![A-Za-z0-9_])", re.IGNORECASE)
+
+
 def offline_draft(change: SettingChange, ctx: ChangeContext) -> Draft:
     """Without AI: use the first commit line or note line that names the setting."""
-    last_part = change.key.split(".")[-1].lower()
+    pattern = name_pattern(change.key)
     lines = []
     for text in ctx.commit_messages + [ctx.note]:
         lines.extend(line.strip() for line in text.splitlines() if line.strip())
     for line in lines:
-        if last_part in line.lower():
+        if pattern.search(line):
             return Draft(reason=line, evidence=line, source="offline")
     return Draft(reason="unknown", evidence="", source="offline")
 
