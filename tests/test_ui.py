@@ -1,22 +1,18 @@
 """The web page runs the same log -> history -> compare flow as the command line."""
-import os
-import shutil
-import subprocess
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
+from whychanged.demo import make_demo_repo
 from whychanged.store import load
 
 ROOT = Path(__file__).resolve().parent.parent
 UI = str(ROOT / "whychanged" / "ui.py")
-BASH = (next(str(p / "bin" / "bash.exe") for p in Path(shutil.which("git")).parents if (p / "bin" / "bash.exe").exists())
-        if os.name == "nt" else "bash")
 
 
 def test_log_from_the_web_page(tmp_path, monkeypatch):
     repo = str(tmp_path / "lab")
-    subprocess.run([BASH, str(ROOT / "demo" / "make_demo_repo.sh"), repo], check=True, capture_output=True)
+    make_demo_repo(repo)
     monkeypatch.setenv("WHYCHANGED_OFFLINE", "1")
     monkeypatch.setenv("WHYCHANGED_REPO", repo)
 

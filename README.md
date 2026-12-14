@@ -54,11 +54,11 @@ git add .whychanged && git commit -m "whychanged: log reasons" && git push
 
 ## Try it on the demo repo (2 people)
 
-The demo script builds a small fake research repo. Alice changed dropout and batch size on `feat/head-dropout`, and an older branch `exp/old-lr` changed the learning rate.
+`whychanged demo` builds a small fake research repo. It works on Mac, Linux and Windows. Alice changed dropout and batch size on `feat/head-dropout`, and an older branch `exp/old-lr` changed the learning rate.
 
 ```bash
-bash demo/make_demo_repo.sh /tmp/demo-lab
-cd /tmp/demo-lab
+whychanged demo ../demo-lab     # next to this repo, not inside it
+cd ../demo-lab
 
 # Person A, on feat/head-dropout
 whychanged init --watch configs/train.yaml .env.example
@@ -75,6 +75,7 @@ whychanged compare feat/head-dropout exp/old-lr
 | Command | What it does |
 |---|---|
 | `ui` | Open the web page: choose files, draft and confirm reasons, history, compare |
+| `demo [FOLDER]` | Build the fake demo repo, default `demo-lab` |
 | `init --watch FILE...` | Choose which settings files to watch (saved in `.whychanged/config.yaml`) |
 | `log [--base main] [--head HEAD] [--note-file F] [--yes] [--markdown]` | Draft reasons for changed settings, ask the author, save to `.whychanged/log.jsonl` |
 | `history KEY` | Every logged change of one setting (`train.lr` or just `lr`) |

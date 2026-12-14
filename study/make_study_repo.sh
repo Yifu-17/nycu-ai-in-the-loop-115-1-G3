@@ -6,7 +6,7 @@
 set -euo pipefail
 DEST="${1:-/tmp/study-lab}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-bash demo/make_demo_repo.sh "$DEST" >/dev/null
+python -m whychanged demo "$DEST" >/dev/null
 cd "$DEST"
 mkdir -p .whychanged
 printf 'watch:\n- configs/train.yaml\n- .env.example\n' > .whychanged/config.yaml

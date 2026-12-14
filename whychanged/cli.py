@@ -113,6 +113,12 @@ def cmd_ui(args) -> None:
     subprocess.run([sys.executable, "-m", "streamlit", "run", str(ui), "--", "--repo", str(Path(args.repo).resolve())])
 
 
+def cmd_demo(args) -> None:
+    from .demo import make_demo_repo
+    repo = make_demo_repo(args.dest)
+    print(f"Demo repo ready at {repo} (on branch feat/head-dropout)")
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="whychanged", description="Record why shared settings changed.")
     p.add_argument("--repo", default=".", help="path to the git repo (default: current folder)")
@@ -139,6 +145,10 @@ def main(argv=None) -> None:
     s.add_argument("a")
     s.add_argument("b")
     s.set_defaults(func=cmd_compare)
+
+    s = sub.add_parser("demo", help="build a small fake research repo to try whychanged on")
+    s.add_argument("dest", nargs="?", default="demo-lab")
+    s.set_defaults(func=cmd_demo)
 
     s = sub.add_parser("ui", help="open a local web page with buttons for every step")
     s.set_defaults(func=cmd_ui)

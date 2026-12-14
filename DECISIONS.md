@@ -128,6 +128,31 @@ This changes our 11/26 plan, which was to only shorten the commands first. Becau
 Alternative rejected: a hosted web app or GitHub App. It would need hosting and the API key on a server, which is too much before 12/21.
 Led by: 陳繹夫
 
+## 2026-12-14 — Read "before" values at the merge base
+Decision: log reads the old values at `git merge-base` of the base and the branch, not at the tip of the base. compare also prints which files it compared.
+Why: a branch's changes are what happened since it split from main. Reading at the tip of main logged a later change on main as if the author had reversed it (#25 finding 1, #29).
+Led by: 吳傢澂
+
+## 2026-12-14 — Keep the product prompt out of CLAUDE.md
+Decision: the drafter prompt moves to prompts/drafter_system.md, and CLAUDE.md becomes a short guide for people coding in the repo.
+Why: our coding tool reads CLAUDE.md as instructions, so every coder was getting the drafter prompt (#25 finding 3, #30). Prompt tests on the moved file passed 15/15.
+Led by: 吳承霖
+
+## 2026-12-14 — Save where each reason came from
+Decision: every log entry saves its source: AI draft, offline match, typed by the author, or none. The confirm screen shows it, and only `a` accepts a draft.
+Why: weeks later a reader should know if a reason was typed by the author or accepted from a draft, and Enter or a typo should not save a draft nobody read (#15, #25 finding 2, #31).
+Led by: 楊敦傑
+
+## 2026-12-14 — History lists logged names instead of guessing
+Decision: when a name has no match, history prints the logged setting names.
+Why: the list is short in a lab repo, and guessing the closest name could show the wrong setting (#34).
+Led by: 楊敦傑
+
+## 2026-12-14 — compare ignores "unknown" drafts
+Decision: compare skips log entries whose reason is "unknown" and shows the newest real reason instead, or "no log entry".
+Why: "unknown" is not a reason, and showing it hides that nobody wrote one (#25, #35).
+Led by: 吳傢澂
+
 ## 2026-12-14 — Phase 3 outcome
 All Phase 3 PRs are merged and main is green, 40 passed.
 - 吳傢澂: "before" values are read at git merge-base, and compare lists the files it compared (#29, #25 finding 1, closes #21). compare no longer shows "unknown" drafts as a reason (#35).
@@ -147,17 +172,24 @@ Same rule as CP2: the steward is the next person after the author.
 - #34 history names by 楊敦傑, steward 陳繹夫
 - #35 compare unknown drafts by 吳傢澂, steward 吳承霖
 With CP2, everyone has been steward at least three times.
-Led by: 陳繹夫
+Led by: 吳承霖
 
 ## 2026-12-14 — Outcome test: history treats spaces as underscores
 4 people outside our team answered "why did this setting change, and who decided?", 2 questions with git and the group chat and 2 with whychanged. With git and the chat it took 105 s per question on average and 7/8 named the right person. With whychanged it took about 30 s and 8/8 were right. One tester typed `batch size` in History and found nothing until they tried `batch_size`.
 Decision: History ignores case and treats spaces as underscores.
 Why: people type the name the way they say it, and the old match only took the exact key.
-Led by: 陳繹夫
+Led by: 楊敦傑
 
 ## 2026-12-14 — The log merges with git's union driver
 Before recording the demo we tried two people logging on two branches and merging both into main. log.jsonl conflicted, because both branches add lines at the end of the same file.
 Decision: when the log is first written, whychanged also writes `.whychanged/.gitattributes` with `log.jsonl merge=union`, so git keeps the lines from both sides.
 Why: every line is a separate entry, so keeping both sides is always right. It is committed with `.whychanged/`, so nobody has to set anything up.
 Alternative rejected: one log file per person. It avoids the conflict but history and compare would have to read many files.
-Led by: 陳繹夫
+Led by: 吳傢澂
+
+
+## 2026-12-14 — The demo repo is built by Python, not bash
+Our CP2 feedback said the demo script did not finish in the grader's environment, so the demo repo had to be made by hand.
+Decision: `whychanged demo FOLDER` builds the demo repo in Python. demo/make_demo_repo.sh now only calls it, and the tests use the same code.
+Why: the bash script needed bash, sed, `/tmp` and git 2.28 or newer for `git init -b`. Python runs the same on Mac, Linux and Windows, and the README is meant to work without asking anyone.
+Led by: 吳承霖
