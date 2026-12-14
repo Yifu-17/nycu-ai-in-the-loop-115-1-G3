@@ -82,15 +82,17 @@ def cmd_history(args) -> None:
 
 
 def cmd_compare(args) -> None:
-    rows = compare.compare(args.a, args.b, load_watched(args.repo), store.load(args.repo), cwd=args.repo)
+    watched = load_watched(args.repo)
+    rows = compare.compare(args.a, args.b, watched, store.load(args.repo), cwd=args.repo)
     if not rows:
         print(f"No watched settings differ between {args.a} and {args.b}.")
-        return
     for r in rows:
         print(f"{r['key']}  ({r['file']})")
         for side, value, why in ((args.a, r["a"], r["why_a"]), (args.b, r["b"], r["why_b"])):
             reason = f"{why.why}  (decided by {why.decided_by})" if why else "no log entry"
             print(f"    {side:<20} {value!s:<12} {reason}")
+    # Only watched files are compared, so say which ones. Most misleading when nothing differs.
+    print(f"\nCompared: {', '.join(watched)}")
 
 
 def main(argv=None) -> None:

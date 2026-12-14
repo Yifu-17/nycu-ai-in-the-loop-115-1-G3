@@ -9,7 +9,7 @@ from typing import Optional
 
 import yaml
 
-from .gitutil import show_file, changed_files
+from .gitutil import changed_files, merge_base, show_file
 from .models import SettingChange
 
 
@@ -65,11 +65,14 @@ def compare_dicts(before: dict, after: dict, file: str) -> list[SettingChange]:
 def find_changes(base: str, head: str, watched: list[str], cwd: str = ".") -> list[SettingChange]:
     """All setting changes in watched files between base and head."""
     touched = set(changed_files(base, head, cwd=cwd))
+    # Read "before" where the branch started, not at the tip of base.
+    # Otherwise a later change on main shows up reversed under the author's name.
+    start = merge_base(base, head, cwd=cwd)
     changes: list[SettingChange] = []
     for path in watched:
         if path not in touched:
             continue
-        before = parse_settings(path, show_file(base, path, cwd=cwd))
+        before = parse_settings(path, show_file(start, path, cwd=cwd))
         after = parse_settings(path, show_file(head, path, cwd=cwd))
         changes.extend(compare_dicts(before, after, path))
     return changes
