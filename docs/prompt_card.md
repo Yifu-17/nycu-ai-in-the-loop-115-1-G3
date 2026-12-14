@@ -62,7 +62,7 @@ We ran the prompt tests on Opus once and on Haiku three times. The first rows ar
 | The reason doesn't name the setting, like "add regularization" for dropout | The offline draft misses it and says `unknown` | Only the real model can fix this |
 | Setting name written differently, like "batch size" for `batch_size` | The offline draft used to miss it, and `lr` matched inside "already" | Fixed in Phase 3: whole-word match, `_` or a space. Tests in test_drafter.py |
 | Offline draft picks a line that only mentions the setting | The draft is a commit line, not a real reason | The author checks it before accepting |
-| The confirm screen always says "AI draft", even offline | The user can't tell who wrote it | Issue #15 |
+| The confirm screen always said "AI draft", even offline | The user couldn't tell who wrote it | Fixed in #31: each draft is labelled AI draft, offline match or AI refused, and the source is saved |
 
 ## Privacy
 
