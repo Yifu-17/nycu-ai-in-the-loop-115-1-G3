@@ -29,3 +29,8 @@ def test_history_with_no_match_lists_logged_settings(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "No log entries for learning_rate." in out
     assert "Logged settings: train.lr\n" in out
+
+
+def test_history_with_empty_log_says_nothing_is_logged(tmp_path, capsys):
+    main(["--repo", str(tmp_path), "history", "lr"])
+    assert "Nothing is logged yet." in capsys.readouterr().out
