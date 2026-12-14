@@ -47,10 +47,12 @@ class LogEntry:
     ai_draft: str
     status: str             # "draft" or "confirmed"
     created_at: str
+    source: str = ""        # where the saved reason came from: "ai", "offline", "typed" or "none"
 
     def to_dict(self) -> dict:
         return asdict(self)
 
     @classmethod
     def from_dict(cls, d: dict) -> "LogEntry":
-        return cls(**{k: d.get(k) for k in cls.__dataclass_fields__})
+        # entries saved before "source" existed have no such field
+        return cls(**{k: d[k] for k in cls.__dataclass_fields__ if k in d})

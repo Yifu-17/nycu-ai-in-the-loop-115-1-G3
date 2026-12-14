@@ -1,4 +1,6 @@
 """Runs the real CLI on the demo repo, offline (no API key needed)."""
+import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -6,11 +8,14 @@ from whychanged.cli import main
 from whychanged.store import load
 
 ROOT = Path(__file__).resolve().parent.parent
+# On Windows a bare "bash" runs System32's WSL bash, so use the bash that ships next to git
+BASH = (next(str(p / "bin" / "bash.exe") for p in Path(shutil.which("git")).parents if (p / "bin" / "bash.exe").exists())
+        if os.name == "nt" else "bash")
 
 
 def make_repo(tmp_path):
     repo = tmp_path / "lab"
-    subprocess.run(["bash", str(ROOT / "demo" / "make_demo_repo.sh"), str(repo)], check=True, capture_output=True)
+    subprocess.run([BASH, str(ROOT / "demo" / "make_demo_repo.sh"), str(repo)], check=True, capture_output=True)
     return str(repo)
 
 
