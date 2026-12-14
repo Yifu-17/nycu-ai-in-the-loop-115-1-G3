@@ -48,3 +48,12 @@ def test_compare_says_which_files_it_compared(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "No watched settings differ" in out
     assert "Compared: train.yaml" in out
+
+
+def test_compare_lists_files_when_settings_differ_too(tmp_path, capsys):
+    repo = make_repo(tmp_path)
+    main(["--repo", repo, "init", "--watch", "train.yaml"])
+    capsys.readouterr()
+    main(["--repo", repo, "compare", "main", "feat/dropout"])
+    out = capsys.readouterr().out
+    assert "dropout" in out and "Compared: train.yaml" in out
