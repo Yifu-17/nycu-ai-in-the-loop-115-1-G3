@@ -26,3 +26,9 @@ def test_history_by_short_key_matches_all_sections():
 
 def test_history_unknown_key_is_empty():
     assert history(ENTRIES, "epochs") == []
+
+
+def test_history_matches_spaces_as_underscores_and_any_case():
+    entries = [entry("train.batch_size", "32", "64", "2026-10-20")]
+    assert len(history(entries, "batch size")) == 1
+    assert len(history(entries, "Batch_Size")) == 1

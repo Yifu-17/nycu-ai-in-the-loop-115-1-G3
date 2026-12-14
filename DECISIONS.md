@@ -148,3 +148,9 @@ Same rule as CP2: the steward is the next person after the author.
 - #35 compare unknown drafts by 吳傢澂, steward 吳承霖
 With CP2, everyone has been steward at least three times.
 Led by: 陳繹夫
+
+## 2026-12-14 — Outcome test: history treats spaces as underscores
+4 people outside our team answered "why did this setting change, and who decided?", 2 questions with git and the group chat and 2 with whychanged. With git and the chat it took 105 s per question on average and 7/8 named the right person. With whychanged it took about 30 s and 8/8 were right. One tester typed `batch size` in History and found nothing until they tried `batch_size`.
+Decision: History ignores case and treats spaces as underscores.
+Why: people type the name the way they say it, and the old match only took the exact key.
+Led by: 陳繹夫
