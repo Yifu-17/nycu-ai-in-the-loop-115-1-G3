@@ -33,6 +33,8 @@ Run these inside your own repo:
 whychanged ui                    # a local web page with buttons for every step
 ```
 
+It opens http://localhost:8501 in your browser. The page only runs on your laptop. Stop it with Ctrl+C in the terminal.
+
 or the same steps on the command line:
 
 ```bash
