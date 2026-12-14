@@ -110,3 +110,20 @@ Decision: keep the CLI for CP2, and in Phase 3 shorten the commands (no `--repo`
 Why: the core works and both testers understood it. The problem is how many options you have to type, which we can fix without a UI.
 Alternative rejected: starting a UI now, which is too big before CP2 and needs its own testing.
 Led by: 陳繹夫
+
+## 2026-12-14 — Phase 3 plan: fix what the CP2 review and the user tests found
+Our CP2 feedback is Group 15's review (#25), plus the two user tests on 11/26. We will fix those instead of adding new features, because CP3 is graded on the version we demo on 12/21.
+- 吳傢澂: "before" values are read at the tip of main, so a later change on main is logged reversed under the author's name (#25 finding 1). Read them where the branch started (git merge-base). compare also says which files it compared (#21).
+- 吳承霖: CLAUDE.md is the drafter's prompt, but Claude Code reads it as repo instructions (#25 finding 3). Move the prompt to prompts/drafter_system.md and make CLAUDE.md a short guide for coders. The offline match uses whole words, so `lr` no longer matches "already" (#25 finding 6).
+- 楊敦傑: the screen says "AI draft" even when no AI ran, and Enter or a typo counts as accept (#15, #25 finding 2). Show where each draft came from, say why a draft is unknown, accept only on `a`, and save the source in the log. Add the Windows bash fix that never reached test_end_to_end.py (#25 finding 4).
+- 陳繹夫: both testers found the commands hard. Add a `whychanged` command and a local web page, and rewrite the README so a new engineer can run it alone, including committing `.whychanged/` (#25 finding 5).
+Every PR gets "Request changes" from its steward before it is approved.
+Not doing: `log --review` for drafts saved with `--yes` (Group 01). Nobody in our tests used `--yes`.
+Led by: 陳繹夫
+
+## 2026-12-14 — A local web page next to the command line
+Decision: add `whychanged ui`, a Streamlit page that runs on the user's laptop with buttons for choosing files, drafting and confirming reasons, history and compare. The command line stays.
+Why: both user testers said the commands were hard, one asked for a UI. The page calls the same functions as the CLI, so it needs no server, no secrets and no second copy of the logic, and visitors can try it at the final presentation.
+This changes our 11/26 plan, which was to only shorten the commands first. Because the page reuses the CLI's functions it is small, about 150 lines, so we can do both before 12/21.
+Alternative rejected: a hosted web app or GitHub App. It would need hosting and the API key on a server, which is too much before 12/21.
+Led by: 陳繹夫
