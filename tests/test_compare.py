@@ -48,3 +48,14 @@ def test_unknown_draft_is_not_shown_as_a_reason():
     from whychanged.compare import latest_reason
 
     assert latest_reason([unknown_draft("0.001", "2026-12-01")], "train.lr", "0.001") is None
+
+
+def test_older_real_reason_still_shows_after_an_unknown_draft():
+    from whychanged.compare import latest_reason
+
+    def confirmed(new, when):
+        return LogEntry(key="train.lr", old="x", new=new, file="f", branch="b", commit="c", changed_by="A",
+                        decided_by="Bob", why="loss unstable", ai_draft="", status="confirmed", created_at=when)
+
+    entries = [confirmed("0.001", "2026-11-01"), unknown_draft("0.001", "2026-12-01")]
+    assert latest_reason(entries, "train.lr", "0.001").why == "loss unstable"
