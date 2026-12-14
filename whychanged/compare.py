@@ -7,8 +7,12 @@ from .models import LogEntry
 
 
 def latest_reason(entries: list[LogEntry], key: str, value: Optional[str]) -> Optional[LogEntry]:
-    """The newest log entry that set this exact key to this value."""
-    hits = sorted((e for e in entries if e.key == key and e.new == value), key=lambda e: e.created_at)
+    """The newest log entry that set this exact key to this value.
+
+    Drafts saved with --yes can have why "unknown". Skip those so compare does not show "unknown" as the reason.
+    """
+    hits = sorted((e for e in entries if e.key == key and e.new == value and e.why != "unknown"),
+                  key=lambda e: e.created_at)
     return hits[-1] if hits else None
 
 
