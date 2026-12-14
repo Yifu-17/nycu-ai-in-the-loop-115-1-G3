@@ -48,7 +48,11 @@ def make_entry(change: SettingChange, ctx: ChangeContext, draft: Draft,
 def choose(input_fn: Callable[[str], str]) -> str:
     """Ask until the author types a, e or s. Enter or a typo no longer accepts."""
     while True:
-        choice = input_fn("  [a]ccept / [e]dit / [s]kip > ").strip().lower()
+        try:
+            choice = input_fn("  [a]ccept / [e]dit / [s]kip > ").strip().lower()
+        except EOFError:  # piped run without --yes: skip instead of a traceback
+            print("  no input, skipped. Use --yes to save drafts without asking.")
+            return "s"
         if choice[:1] in ("a", "e", "s"):
             return choice[0]
         print("  please type a, e or s")

@@ -74,3 +74,9 @@ def test_old_log_without_source_still_loads(tmp_path):
     (tmp_path / ".whychanged").mkdir()
     (tmp_path / ".whychanged" / "log.jsonl").write_text(json.dumps(e) + "\n")
     assert store.load(str(tmp_path))[0].source == ""
+
+
+def test_no_input_skips_instead_of_crashing():
+    def closed(_prompt):
+        raise EOFError
+    assert confirm.ask(CHANGE, CTX, Draft("lower lr", "lower lr", "ai"), closed) is None
