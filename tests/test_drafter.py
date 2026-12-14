@@ -22,3 +22,19 @@ def test_made_up_evidence_is_rejected():
     assert evidence_is_real("raise dropout", CHANGE, c)
     assert not evidence_is_real("dropout reduces variance", CHANGE, c)
     assert not evidence_is_real("", CHANGE, c)
+
+
+def test_offline_matches_whole_words_only():
+    lr = SettingChange(key="train.lr", old="0.001", new="0.0005", file="configs/train.yaml")
+    d = offline_draft(lr, ctx("already fixed the dropout bug", "add lr_scheduler", "lower lr, loss unstable"))
+    assert d.reason == "lower lr, loss unstable"
+
+
+def test_offline_matches_name_written_with_a_space():
+    bs = SettingChange(key="train.batch_size", old="32", new="64", file="configs/train.yaml")
+    assert offline_draft(bs, ctx("bigger batch size fits on the A100")).reason == "bigger batch size fits on the A100"
+
+
+def test_prompt_file_exists():
+    from whychanged.drafter import PROMPT_FILE
+    assert PROMPT_FILE.exists() and "unknown" in PROMPT_FILE.read_text(encoding="utf-8")

@@ -51,7 +51,7 @@ git diff ─> diff_parser ─> context ─> drafter (Claude) ─> confirm ─> s
 ```
 
 - `diff_parser` and `context` are plain code. The AI never decides what changed.
-- `drafter` uses the system prompt in [CLAUDE.md](CLAUDE.md). If the AI's quoted evidence is not in the input, the draft becomes "unknown".
+- `drafter` uses the system prompt in [prompts/drafter_system.md](prompts/drafter_system.md). If the AI's quoted evidence is not in the input, the draft becomes "unknown".
 - "Decided by" is always typed by a person.
 
 ## Tests
