@@ -154,3 +154,10 @@ Led by: 陳繹夫
 Decision: History ignores case and treats spaces as underscores.
 Why: people type the name the way they say it, and the old match only took the exact key.
 Led by: 陳繹夫
+
+## 2026-12-14 — The log merges with git's union driver
+Before recording the demo we tried two people logging on two branches and merging both into main. log.jsonl conflicted, because both branches add lines at the end of the same file.
+Decision: when the log is first written, whychanged also writes `.whychanged/.gitattributes` with `log.jsonl merge=union`, so git keeps the lines from both sides.
+Why: every line is a separate entry, so keeping both sides is always right. It is committed with `.whychanged/`, so nobody has to set anything up.
+Alternative rejected: one log file per person. It avoids the conflict but history and compare would have to read many files.
+Led by: 陳繹夫
