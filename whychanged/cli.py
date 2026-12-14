@@ -1,11 +1,15 @@
-"""Command line entry point.
+"""Command line entry point. After `pip install -e .`, run these inside your repo:
 
-  python -m whychanged init  --watch configs/train.yaml .env.example
-  python -m whychanged log   --base main [--head HEAD] [--note-file pr.txt] [--yes]
-  python -m whychanged history train.lr
-  python -m whychanged compare main old-branch
+  whychanged ui                                   (the same steps as buttons in a web page)
+  whychanged init --watch configs/train.yaml .env.example
+  whychanged log [--base main] [--note-file pr.txt] [--yes]
+  whychanged history train.lr
+  whychanged compare main old-branch
+
+`python -m whychanged ...` works too, without installing.
 """
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -98,6 +102,11 @@ def cmd_compare(args) -> None:
     print(f"\nCompared: {', '.join(watched)}")
 
 
+def cmd_ui(args) -> None:
+    ui = Path(__file__).with_name("ui.py")
+    subprocess.run([sys.executable, "-m", "streamlit", "run", str(ui), "--", "--repo", str(Path(args.repo).resolve())])
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="whychanged", description="Record why shared settings changed.")
     p.add_argument("--repo", default=".", help="path to the git repo (default: current folder)")
@@ -124,6 +133,9 @@ def main(argv=None) -> None:
     s.add_argument("a")
     s.add_argument("b")
     s.set_defaults(func=cmd_compare)
+
+    s = sub.add_parser("ui", help="open a local web page with buttons for every step")
+    s.set_defaults(func=cmd_ui)
 
     args = p.parse_args(argv)
     args.func(args)
