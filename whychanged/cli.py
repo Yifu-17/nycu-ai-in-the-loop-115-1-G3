@@ -73,9 +73,14 @@ def cmd_log(args) -> None:
 
 
 def cmd_history(args) -> None:
-    hits = history.history(store.load(args.repo), args.key)
+    entries = store.load(args.repo)
+    hits = history.history(entries, args.key)
     if not hits:
         print(f"No log entries for {args.key}.")
+        # A wrong name only said "No log entries", so show which names are logged
+        keys = sorted({e.key for e in entries})
+        if keys:
+            print(f"Logged settings: {', '.join(keys)}")
         return
     for e in hits:
         print(f"{e.created_at[:10]}  {e.key}: {e.old} -> {e.new}  [{e.status}]")
