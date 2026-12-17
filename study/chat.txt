@@ -1,0 +1,49 @@
+LINE 群組「Protein Lab 實驗」聊天紀錄（匯出）
+
+2026/09/28（一）
+10:02 Bob：今天 server 有人在用嗎
+10:05 Carol：我在跑 baseline，大概下午好
+10:06 Alice：我晚上再跑
+14:31 Bob：meeting 改到週四喔
+14:33 Alice：收到
+2026/09/30（三）
+09:12 Carol：baseline 結果放雲端了
+09:20 Prof. Lin：我看一下
+21:47 Alice：train/test 好像有重複的序列欸
+21:50 Bob：真假 哪一版
+21:52 Alice：v1，我抽了 100 條有 7 條一樣
+2026/10/01（四）
+11:03 Prof. Lin：那 v1 不能用了，資料集全部換 v2
+11:04 Alice：好 我來改 DATA_DIR
+13:20 Bob：午餐要訂嗎
+13:21 Carol：+1
+16:45 Carol：我這邊 loss 前兩個 epoch 一直跳
+16:47 Bob：lr 太大吧
+16:50 Carol：那 lr 降一半試試，5e-4
+16:51 Alice：好 我順便一起改
+2026/10/02（五）
+10:30 Bob：週末 server 要維護
+10:31 Alice：幾點
+10:35 Bob：週六早上
+15:42 Alice：lr 跟 DATA_DIR 都改好了在 exp/old-lr
+2026/10/08（四）
+09:15 Bob：學校的 A100 申請下來了！
+09:16 Carol：讚
+09:20 Alice：那我們可以搬過去了嗎
+09:25 Bob：可以 下週開始都用 A100
+2026/10/15（四）
+14:02 Carol：投稿格式誰有
+14:10 Bob：我傳給你
+2026/10/19（一）
+20:11 Alice：epoch 5 之後 val loss 一直上去
+20:15 Carol：overfit 了吧
+20:16 Alice：我把 dropout 拉高看看
+2026/10/20（二）
+09:40 Bob：A100 記憶體夠大，batch size 開 64 吧
+09:41 Alice：好 我一起改
+10:15 Alice：dropout 跟 batch size 在 feat/head-dropout
+10:20 Prof. Lin：👍
+2026/10/22（四）
+18:00 Carol：明天 meeting 誰報告
+18:05 Bob：Alice
+18:06 Alice：好

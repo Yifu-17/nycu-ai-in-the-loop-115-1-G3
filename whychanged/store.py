@@ -18,6 +18,11 @@ def log_path(repo: str = ".") -> Path:
 def append(entries: list[LogEntry], repo: str = ".") -> Path:
     path = log_path(repo)
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Two people logging on different branches both add lines at the end of the log, which git
+    # sees as a conflict. merge=union keeps both sides' lines. It is committed with .whychanged/.
+    attrs = path.parent / ".gitattributes"
+    if not attrs.exists():
+        attrs.write_text(f"{LOG_FILE} merge=union\n", encoding="utf-8")
     with path.open("a", encoding="utf-8") as f:
         for e in entries:
             f.write(json.dumps(e.to_dict(), ensure_ascii=False) + "\n")
